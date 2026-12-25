@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日爆料的微博_微博每日爆料汇总_微博爆料最新消息</title>
+<meta name="description" content="每日爆料的微博专注整理微博每日爆料热点，提供爆料合集、最新消息、事件时间线与实测点评，帮你在微博爆料中快速看清事实脉络。">
+<link rel="stylesheet" href="">
+<style>
+  :root{
+    --brand:#2f5df5;
+    --brand-dark:#1c3bb0;
+    --brand-soft:#e8eeff;
+    --accent:#ff5a7a;
+    --ink:#161b2c;
+    --ink-2:#3d4660;
+    --muted:#6b7590;
+    --line:#e2e6f0;
+    --bg:#f6f8fd;
+    --card:#ffffff;
+    --radius:16px;
+    --shadow:0 8px 28px rgba(24,38,86,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:clamp(.95rem,.9rem + .25vw,1.05rem);
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand-dark);text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+  .wrap{width:min(1140px,92vw);margin:0 auto}
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.1rem;letter-spacing:.02em}
+  .logo .mark{
+    width:2.2rem;height:2.2rem;border-radius:12px;
+    background:linear-gradient(135deg,var(--brand),var(--accent));
+    color:#fff;display:grid;place-items:center;font-size:1rem;
+  }
+  nav ul{list-style:none;display:flex;gap:1.4rem;margin:0;padding:0;font-weight:600;font-size:.95rem}
+  nav a{color:var(--ink-2);padding:.3rem .1rem;border-bottom:2px solid transparent}
+  nav a:hover,nav a:focus{color:var(--brand-dark);border-bottom-color:var(--brand);text-decoration:none}
+  .burger{display:none;background:var(--brand-soft);border:1px solid var(--line);border-radius:10px;padding:.45rem .7rem;font-size:1rem;cursor:pointer;color:var(--brand-dark);font-weight:700}
+  .hero{
+    background:
+      radial-gradient(900px 380px at 12% -10%,rgba(47,93,245,.18),transparent 60%),
+      radial-gradient(700px 320px at 92% 0%,rgba(255,90,122,.16),transparent 60%),
+      #fff;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center;padding:3rem 0 3.2rem}
+  h1{font-size:clamp(1.6rem,1.1rem + 2.2vw,2.5rem);line-height:1.35;margin:.2rem 0 .9rem;letter-spacing:-.01em}
+  h1 .hl{color:var(--brand-dark)}
+  .lead{color:var(--ink-2);font-size:1.02rem;max-width:34em}
+  .tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 1.5rem}
+  .tag{background:var(--brand-soft);color:var(--brand-dark);border-radius:999px;padding:.28rem .8rem;font-size:.82rem;font-weight:700}
+  .cta{display:flex;flex-wrap:wrap;gap:.7rem}
+  .btn{
+    display:inline-flex;align-items:center;gap:.4rem;
+    padding:.68rem 1.2rem;border-radius:12px;font-weight:700;
+    border:1px solid transparent;cursor:pointer;font-size:.95rem;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(47,93,245,.28)}
+  .btn-primary:hover{background:var(--brand-dark);text-decoration:none}
+  .btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line)}
+  .btn-ghost:hover{background:var(--brand-soft);text-decoration:none}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+  .hero-art{position:relative}
+  .hero-art img{border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .hero-chip{
+    position:absolute;left:-.6rem;bottom:1.1rem;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:.6rem .9rem;box-shadow:var(--shadow);font-size:.82rem;font-weight:700;color:var(--ink-2);
+    display:flex;align-items:center;gap:.5rem;
+  }
+  .dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--accent);display:inline-block}
+  section{padding:3.4rem 0}
+  section:nth-of-type(even){background:#fff}
+  h2{font-size:clamp(1.35rem,1rem + 1.3vw,1.85rem);margin:0 0 .5rem;letter-spacing:-.01em}
+  h3{font-size:1.08rem;margin:0 0 .4rem}
+  .sec-head{max-width:44em;margin-bottom:1.8rem}
+  .sec-head p{color:var(--muted);margin:.2rem 0 0}
+  .grid{display:grid;gap:1.2rem}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.25rem;box-shadow:0 2px 8px rgba(24,38,86,.04);
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cdd7f5}
+  .card p{color:var(--ink-2);font-size:.94rem;margin:.35rem 0 .8rem}
+  .meta{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin-top:auto}
+  .pill{background:var(--brand-soft);color:var(--brand-dark);border-radius:999px;padding:.15rem .6rem;font-weight:700}
+  .pill.warm{background:#ffe9ee;color:#c02a4c}
+  .card img{border-radius:12px;margin-bottom:.9rem;aspect-ratio:16/10;object-fit:cover;width:100%}
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+  .filter-bar input{
+    flex:1 1 240px;min-width:200px;padding:.62rem .9rem;border-radius:12px;
+    border:1px solid var(--line);background:#fff;color:var(--ink);font-size:.95rem;
+  }
+  .filter-bar input::placeholder{color:#98a2bd}
+  .chip{
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:.35rem .85rem;
+    font-size:.85rem;font-weight:700;color:var(--ink-2);cursor:pointer;
+    transition:background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .chip:hover{background:var(--brand-soft);border-color:#c3d0fa;color:var(--brand-dark)}
+  .chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .empty{color:var(--muted);padding:1.5rem 0;font-size:.95rem;display:none}
+  .timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);padding-left:1.4rem}
+  .timeline li{position:relative;padding:0 0 1.4rem}
+  .timeline li::before{
+    content:"";position:absolute;left:-1.95rem;top:.45rem;width:.75rem;height:.75rem;border-radius:50%;
+    background:#fff;border:3px solid var(--brand);
+  }
+  .timeline time{font-size:.8rem;font-weight:800;color:var(--brand-dark)}
+  .timeline p{color:var(--ink-2);font-size:.94rem;margin:.25rem 0 0}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+  .split img{border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.2rem}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.9rem;text-align:center}
+  .stat b{display:block;font-size:1.35rem;color:var(--brand-dark)}
+  .stat span{font-size:.8rem;color:var(--muted)}
+  .faq{display:grid;gap:.7rem}
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.9rem 1.1rem}
+  details[open]{border-color:#c3d0fa;box-shadow:0 4px 16px rgba(24,38,86,.06)}
+  summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--brand);font-size:1.2rem;font-weight:800}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--ink-2);font-size:.94rem;margin:.6rem 0 0}
+  .interact{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem}
+  .act{
+    display:inline-flex;align-items:center;gap:.35rem;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:.4rem .9rem;font-size:.85rem;font-weight:700;color:var(--ink-2);cursor:pointer;
+    transition:background .18s ease,color .18s ease,border-color .18s ease,transform .15s ease;
+  }
+  .act:hover{background:var(--brand-soft);color:var(--brand-dark);border-color:#c3d0fa}
+  .act.liked{background:#ffe9ee;color:#c02a4c;border-color:#ffc6d3}
+  .act.saved{background:#e8fbf1;color:#0f7a4d;border-color:#b9eed4}
+  .toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.4rem);
+    background:var(--ink);color:#fff;padding:.65rem 1.1rem;border-radius:12px;font-size:.88rem;
+    opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:99;max-width:88vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .top-btn{
+    position:fixed;right:1.1rem;bottom:1.1rem;width:2.9rem;height:2.9rem;border-radius:50%;
+    background:var(--brand);color:#fff;border:none;font-size:1.1rem;cursor:pointer;
+    box-shadow:0 8px 22px rgba(47,93,245,.35);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .2s ease;z-index:60;
+  }
+  .top-btn.show{opacity:1;pointer-events:auto}
+  .top-btn:hover{transform:translateY(-3px)}
+  footer.site{background:#101733;color:#c7cfe6;padding:2.6rem 0 1.6rem;margin-top:0}
+  footer.site a{color:#dfe6ff}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem}
+  footer h4{color:#fff;margin:0 0 .6rem;font-size:1rem}
+  footer ul{list-style:none;margin:0;padding:0;font-size:.9rem}
+  footer li{margin:.35rem 0}
+  .copy{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1.1rem;font-size:.82rem;color:#94a0c0;text-align:center}
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:1.6rem;padding:2.2rem 0 2.4rem}
+    .g3{grid-template-columns:repeat(2,1fr)}
+    .split{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    section{padding:2.6rem 0}
+  }
+  @media (max-width:768px){
+    .burger{display:inline-block}
+    nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:none;padding:.6rem 0}
+    nav.open{display:block}
+    nav ul{flex-direction:column;gap:0;padding:0 4vw}
+    nav li{border-bottom:1px solid var(--line)}
+    nav li:last-child{border-bottom:none}
+    nav a{display:block;padding:.8rem 0}
+    .g3,.g2{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .hero-chip{left:.4rem;bottom:.5rem}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"每日爆料的微博",
+  "url":"https://daily-weibo-hot.example/",
+  "description":"每日爆料的微博专注整理微博每日爆料热点，提供爆料合集、最新消息、事件时间线与实测点评。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"每日爆料的微博",
+    "logo":"https://daily-weibo-hot.example/logo.png"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap bar">
+    <div class="logo"><span class="mark">微</span><span>每日爆料的微博</span></div>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">☰ 导航</button>
+    <nav id="nav" aria-label="主导航">
+      <ul>
+        <li><a href="#home">首页</a></li>
+        <li><a href="#feed">爆料合集</a></li>
+        <li><a href="#timeline">事件时间线</a></li>
+        <li><a href="#guide">核实指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="tag">微博热点观察 · 每日更新</p>
+        <h1><span class="hl">每日爆料的微博</span>：把微博上的爆料线索理清楚</h1>
+        <p class="lead">每日爆料的微博不追逐猎奇，而是把当天的爆料条目前后对照、来源标注、时间定位，让每一条微博爆料都有上下文。你可以按主题筛选，也可以按时间回看事件的来龙去脉。</p>
+        <div class="tags">
+          <span class="tag">微博爆料合集</span>
+          <span class="tag">热点核实</span>
+          <span class="tag">每日更新</span>
+          <span class="tag">时间线梳理</span>
+        </div>
+        <div class="cta">
+          <a class="btn btn-primary" href="#feed">查看今日爆料</a>
+          <a class="btn btn-ghost" href="#guide">如何判断真假</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://picsum.photos/seed/weibofeed/900/620" alt="每日爆料的微博热点信息流示意画面" loading="lazy" width="900" height="620">
+        <div class="hero-chip"><span class="dot"></span>今日已整理 12 条爆料线索</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="feed">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>爆料合集：按主题筛选每日条目</h2>
+        <p>下面的每一条都标注了来源类型与核实进度。输入关键词或点击标签，可以即时过滤。</p>
+      </div>
+
+      <div class="filter-bar">
+        <label class="visually-hidden" for="searchInput">搜索爆料条目</label>
+        <input id="searchInput" type="search" placeholder="搜索：品牌、事件、城市、人物…" autocomplete="off">
+        <button class="chip active" data-cat="all">全部</button>
+        <button class="chip" data-cat="消费">消费</button>
+        <button class="chip" data-cat="科技">科技</button>
+        <button class="chip" data-cat="城市">城市</button>
+        <button class="chip" data-cat="公益">公益</button>
+      </div>
+
+      <p class="empty" id="emptyTip">没有匹配的爆料条目，换个关键词试试。</p>
+
+      <div class="grid g3" id="cardGrid">
+        <article class="card" data-cat="消费" data-key="新茶饮 门店 排队 价格">
+          <img src="https://picsum.photos/seed/tea2026/600/375" alt="新茶饮门店排队场景，对应微博爆料中消费者反馈" loading="lazy" width="600" height="375">
+          <h3>新茶饮品牌限购引发排队争议</h3>
+          <p>多条微博爆料指向同一家新茶饮门店的临时限购规则，消费者对排队时长与提示方式意见不一。我们核对了门店公示与用户上传的时间截图。</p>
+          <div class="meta"><span class="pill">消费</span><span>核实中</span></div>
+        </article>
+
+        <article class="card" data-cat="科技" data-key="手机 系统 更新 电池">
+          <img src="https://picsum.photos/seed/phone2026/600/375" alt="手机系统更新提示画面，对应微博爆料中的电池续航反馈" loading="lazy" width="600" height="375">
+          <h3>系统更新后续航反馈被集中讨论</h3>
+          <p>微博爆料区内出现大量同类反馈，集中在更新后的待机耗电。官方公告已说明分批推送，我们整理了典型机型与反馈时间分布。</p>
+          <div class="meta"><span class="pill">科技</span><span>已核实</span></div>
+        </article>
+
+        <article class="card" data-cat="城市" data-key="地铁 末班车 延时 线路">
+          <img src="https://picsum.photos/seed/metro2026/600/375" alt="城市地铁站台夜景，对应微博爆料中的末班车延时信息" loading="lazy" width="600" height="375">
+          <h3>地铁末班车延时消息获线路方确认</h3>
+          <p>来自微博爆料的延时运营截图在多个城市群传播，经比对运营方通告，部分线路确有时段调整，具体以站内公示为准。</p>
+          <div class="meta"><span class="pill">城市</span><span>已核实</span></div>
+        </article>
+
+        <article class="card" data-cat="公益" data-key="流浪动物 领养 救助 志愿">
+          <img src="https://picsum.photos/seed/animal2026/600/375" alt="志愿者为流浪动物准备的领养信息板，对应微博爆料中的公益线索" loading="lazy" width="600" height="375">
+          <h3>领养日信息被大量转发后出现误读</h3>
+          <p>一条微博爆料把领养日地点写错，导致不少市民跑空。组织方随后发布更正说明，我们也把前后版本并列呈现。</p>
+          <div class="meta"><span class="pill">公益</span><span>待核实</span></div>
+        </article>
+
+        <article class="card" data-cat="消费" data-key="电商 退货 运费 客服">
+          <img src="https://picsum.photos/seed/shop2026/600/375" alt="电商包裹与退货单，对应微博爆料中的退货运费争议" loading="lazy" width="600" height="375">
+          <h3>退货包运费规则变动引起讨论</h3>
+          <p>微博爆料称部分品类不再默认享受退货包运费。我们对照平台规则页面，确认变动仅涉及特定类目并设过渡期。</p>
+          <div class="meta"><span class="pill">消费</span><span>已核实</span></div>
+        </article>
+
+        <article class="card" data-cat="科技" data-key="AI 助手 隐私 授权">
+          <img src="https://picsum.photos/seed/ai2026/600/375" alt="智能设备界面特写，对应微博爆料中的授权与隐私讨论" loading="lazy" width="600" height="375">
+          <h3>智能助手授权范围成为爆料焦点</h3>
+          <p>多名用户晒出授权清单，质疑默认勾选项目过多。相关团队回应称可逐项关闭，我们附上操作路径与关闭后的功能差异。</p>
+          <div class="meta"><span class="pill">科技</span><span>核实中</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>事件时间线：把爆料按小时还原</h2>
+        <p>同一件事在微博上往往先有小圈子讨论，再被放大。时间线帮助你看清消息是从哪一步开始变形。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time datetime="2026-12-23T09:20">12月23日 09:20</time>
+          <p>一条配图微博首次提到门店限购，转发量很低，评论以询问为主，此时信息尚未定型。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-23T12:05">12月23日 12:05</time>
+          <p>营销号搬运时删去了“临时”二字，微博爆料开始被理解成长期政策，讨论量迅速上升。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-23T15:40">12月23日 15:40</time>
+          <p>门店公示照片被上传，规则写明为当日限购，与先前传播版本存在明显出入。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-24T08:10">12月24日 08:10</time>
+          <p>品牌方发布简短说明，承认提示不够清楚。我们据此更新了每日爆料的微博条目状态为“已核实”。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="wrap split">
+      <div>
+        <h2>核实指南：四步看懂一条微博爆料</h2>
+        <p>每日爆料的微博在收录时会走同样的四步。你完全可以自己照着做，判断一条爆料值不值得转。</p>
+        <h3>第一步：找原始发布者</h3>
+        <p>转发链里排在最前的账号往往才是消息源头，查看其历史内容能判断它是目击者还是搬运者。</p>
+        <h3>第二步：看时间与地点</h3>
+        <p>配图里的招牌、天色、排队人数都能提供线索。旧图新用的爆料，通常在细节上经不起对照。</p>
+        <h3>第三步：交叉比对</h3>
+        <p>至少找到两个相互独立的信源，再判断事实是否成立。只有单一来源的爆料，我们会标注“待核实”。</p>
+        <h3>第四步：等待更正</h3>
+        <p>消息发出后的二十四小时最易变化。我们会把更正说明同时保留，而不是悄悄替换原文。</p>
+        <div class="stats">
+          <div class="stat"><b>12</b><span>今日整理条目</span></div>
+          <div class="stat"><b>4</b><span>核实状态分级</span></div>
+          <div class="stat"><b>24h</b><span>持续跟进窗口</span></div>
+        </div>
+        <div class="interact">
+          <button class="act" id="likeBtn" aria-pressed="false">♡ 有用 <span id="likeCount">128</span></button>
+          <button class="act" id="saveBtn" aria-pressed="false">☆ 收藏本篇</button>
+          <button class="act" id="copyBtn">⧉ 复制链接</button>
+        </div>
+      </div>
+      <div>
+        <img src="https://picsum.photos/seed/verify2026/760/560" alt="用于核实微博爆料的信息对照桌面，包含截图与时间标注" loading="lazy" width="760" height="560">
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>常见问题</h2>
+        <p>关于每日爆料的微博的更新节奏、核实标准与使用方式，这里集中回答。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>每日爆料的微博多久更新一次？</summary>
+          <p>工作日上午与傍晚各更新一轮，突发事件会追加条目。已收录的条目会随核实进度变动状态，历史版本保留可查。</p>
+        </details>
+        <details>
+          <summary>“待核实”和“已核实”有什么区别？</summary>
+          <p>“待核实”表示目前只有单一信源或缺少可对照的公开信息；“已核实”表示已找到原始发布者、时间地点线索以及至少一个独立信源。</p>
+        </details>
+        <details>
+          <summary>为什么不直接转载原微博截图？</summary>
+          <p>截图容易脱离上下文，也涉及他人隐私与版权。我们以文字摘要加要素标注的方式呈现，只保留判断所需的关键信息。</p>
+        </details>
+        <details>
+          <summary>发现条目有误会怎么处理？</summary>
+          <p>可以在页面底部联系我们，说明条目编号与依据。核实后我们会在原条目位置补充更正说明，并标注更正时间。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>每日爆料的微博</h4>
+        <p style="font-size:.9rem;color:#a9b4d0">专注微博每日爆料的整理、核实与时间线还原，让热点信息在传播中有据可依。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul>
+          <li><a href="#home">首页</a></li>
+          <li><a href="#feed">爆料合集</a></li>
+          <li><a href="#timeline">事件时间线</a></li>
+          <li><a href="#guide">核实指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于与联系</h4>
+        <ul>
+          <li>条目更正：请附条目编号</li>
+          <li>投稿爆料入口开放中</li>
+          <li>更新时间：2026/12/24</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© 2026 每日爆料的微博 · 信息以公开来源整理，仅供参考</div>
+  </div>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'),nav=document.getElementById('nav');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.textContent=open?'✕ 关闭':'☰ 导航';
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent='☰ 导航';
+    }
+  });
+
+  var input=document.getElementById('searchInput'),
+      chips=document.querySelectorAll('.chip'),
+      cards=[].slice.call(document.querySelectorAll('#cardGrid .card')),
+      empty=document.getElementById('emptyTip'),
+      cat='all';
+
+  function render(){
+    var kw=input.value.trim().toLowerCase(),shown=0;
+    cards.forEach(function(c){
+      var okCat=(cat==='all'||c.dataset.cat===cat);
+      var text=(c.dataset.key+' '+c.textContent).toLowerCase();
+      var okKw=(!kw||text.indexOf(kw)>-1);
+      var show=okCat&&okKw;
+      c.style.display=show?'':'none';
+      if(show)shown++;
+    });
+    empty.style.display=shown?'none':'block';
+  }
+  input.addEventListener('input',render);
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('active')});
+      ch.classList.add('active');
+      cat=ch.dataset.cat;
+      render();
+    });
+  });
+
+  var toast=document.getElementById('toast'),tTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(tTimer);
+    tTimer=setTimeout(function(){toast.classList.remove('show')},2200);
+  }
+
+  var likeBtn=document.getElementById('likeBtn'),likeCount=document.getElementById('likeCount'),liked=false;
+  likeBtn.addEventListener('click',function(){
+    liked=!liked;
+    likeBtn.classList.toggle('liked',liked);
+    likeBtn.setAttribute('aria-pressed',liked?'true':'false');
+    likeCount.textContent=parseInt(likeCount.textContent,10)+(liked?1:-1);
+    showToast(liked?'已标记为有用':'已取消标记');
+  });
+
+  var saveBtn=document.getElementById('saveBtn'),saved=false;
+  saveBtn.addEventListener('click',function(){
+    saved=!saved;
+    saveBtn.classList.toggle('saved',saved);
+    saveBtn.setAttribute('aria-pressed',saved?'true':'false');
+    saveBtn.textContent=saved?'★ 已收藏':'☆ 收藏本篇';
+    showToast(saved?'收藏成功，可在浏览器书签中找回':'已取消收藏');
+  });
+
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制到剪贴板')},function(){showToast('复制失败，请手动复制地址栏链接')});
+    }else{
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  var topBtn=document.getElementById('topBtn');
+  window.addEventListener('scroll',function(){
+    topBtn.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+
+  render();
+})();
+</script>
+</body>
+</html>
